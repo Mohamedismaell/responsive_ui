@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+//! Not active right now
 class TestScreen extends StatelessWidget {
   const TestScreen({super.key});
 
@@ -11,10 +12,6 @@ class TestScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // Padding(
-            //   padding: EdgeInsets.only(top: 110.r),
-            //   child: Image.asset('lib/assets/images/hands.png'),
-            // ),
             110.verticalSpace,
             Image.asset(
               'lib/assets/images/hands.png',
@@ -27,10 +24,7 @@ class TestScreen extends StatelessWidget {
               children: [
                 Text(
                   'Nuntium',
-                  style: TextStyle(
-                    fontSize: 24.sp,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 24.r, fontWeight: FontWeight.bold),
                 ),
                 24.verticalSpace,
                 Padding(
@@ -42,7 +36,7 @@ class TestScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       'All news in one place, be the first to know last news',
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 16.r,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -66,7 +60,7 @@ class TestScreen extends StatelessWidget {
                         'Get Started',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 16,
+                          fontSize: 16.r,
                           fontWeight: FontWeight.w600,
                         ),
                       ),

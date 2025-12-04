@@ -2,14 +2,25 @@ import 'package:device_preview/device_preview.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'test_screen.dart';
+import 'package:learn_responsive/responsive_helper/size_provider.dart';
+import 'package:learn_responsive/responsive_helper/sized_helper_extension.dart';
+import 'package:learn_responsive/screens/using_size_provider.dart';
+// import 'screens/test_screen.dart';
 
 void main() {
   runApp(
-    DevicePreview(
-      enabled: !kReleaseMode,
-      builder: (context) => MyApp(), // Wrap your app
-    ),
+    //   ScreenUtilInit(
+    //     designSize: const Size(375, 812),
+    //     minTextAdapt: true,
+    //     splitScreenMode: false,
+    //     builder: (context, child) {
+    //       return DevicePreview(
+    //         enabled: !kReleaseMode,
+    //         builder: (context) => const MyApp(),
+    //       );
+    //     },
+    //   ),
+    DevicePreview(enabled: !kReleaseMode, builder: (context) => const MyApp()),
   );
 }
 
@@ -19,13 +30,14 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: const Size(375, 812),
-      minTextAdapt: true,
-      splitScreenMode: false,
-      builder: (context, child) =>
-          // ignore: deprecated_member_use
-          MaterialApp(useInheritedMediaQuery: true, home: TestScreen()),
+    return SizeProvider(
+      baseSize: const Size(375, 812),
+      width: context.screenWidth,
+      height: context.screenHeight,
+      child: MaterialApp(
+        builder: DevicePreview.appBuilder,
+        home: UsingSizeProvider(),
+      ),
     );
   }
 
