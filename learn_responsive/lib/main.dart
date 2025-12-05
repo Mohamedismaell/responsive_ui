@@ -1,10 +1,10 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:learn_responsive/responsive_helper/size_provider.dart';
 import 'package:learn_responsive/responsive_helper/sized_helper_extension.dart';
-import 'package:learn_responsive/screens/using_size_provider.dart';
+import 'package:learn_responsive/screens/cards_view.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'screens/test_screen.dart';
 
 void main() {
@@ -34,10 +34,7 @@ class MyApp extends StatelessWidget {
       baseSize: const Size(375, 812),
       width: context.screenWidth,
       height: context.screenHeight,
-      child: MaterialApp(
-        builder: DevicePreview.appBuilder,
-        home: UsingSizeProvider(),
-      ),
+      child: MaterialApp(builder: DevicePreview.appBuilder, home: CardsView()),
     );
   }
 

@@ -34,5 +34,9 @@ extension SizedHelperExtension on BuildContext {
   double setMinSize(num size) {
     return size * min(scaleheight, scalewidth);
   }
+
+  double setMaxSize(num size) {
+    return size * max(scaleheight, scalewidth);
+  }
 }
 //MediaQuery.of(context).size.width,

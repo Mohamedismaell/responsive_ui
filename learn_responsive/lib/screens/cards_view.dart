@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:learn_responsive/responsive_helper/size_provider.dart';
-import 'package:learn_responsive/responsive_helper/sized_helper_extension.dart';
 import 'package:learn_responsive/widget/card_item.dart';
+// import 'package:learn_responsive/responsive_helper/size_provider.dart';
+// import 'package:learn_responsive/responsive_helper/sized_helper_extension.dart';
 
 class UsingSizeProvider extends StatelessWidget {
   const UsingSizeProvider({super.key});
@@ -20,6 +20,7 @@ class UsingSizeProvider extends StatelessWidget {
     );
   }
 }
+//* horizental list 
 // Column(  
 //         mainAxisAlignment: MainAxisAlignment.start,
 //         children: [

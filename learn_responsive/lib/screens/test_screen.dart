@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:learn_responsive/responsive_helper/size_provider.dart';
+import 'package:learn_responsive/responsive_helper/sized_helper_extension.dart';
 
 //! Not active right now
 class TestScreen extends StatelessWidget {
@@ -12,64 +13,89 @@ class TestScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            110.verticalSpace,
-            Image.asset(
-              'lib/assets/images/hands.png',
-              width: 496.w,
-              height: 300.h,
-              fit: BoxFit.cover,
+            Expanded(
+              child: SizeProvider(
+                baseSize: Size(496, 300),
+                width: context.setMinSize(496),
+                height: context.setMinSize(300),
+                child: Builder(
+                  builder: (context) {
+                    return Image.asset(
+                      'lib/assets/images/hands.png',
+                      width: double.infinity,
+                      // width: context.sizeProvider.width,
+                      height: context.sizeProvider.height,
+                      fit: BoxFit.cover,
+                    );
+                  },
+                ),
+              ),
             ),
-            Spacer(),
             Column(
               children: [
                 Text(
                   'Nuntium',
-                  style: TextStyle(fontSize: 24.r, fontWeight: FontWeight.bold),
-                ),
-                24.verticalSpace,
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 80.0),
-                  child: SizedBox(
-                    width: 216.w,
-                    height: 48.h,
-                    child: Text(
-                      textAlign: TextAlign.center,
-                      'All news in one place, be the first to know last news',
-                      style: TextStyle(
-                        fontSize: 16.r,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
+                  style: TextStyle(
+                    fontSize: context.setFontSize(24),
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-                64.verticalSpace,
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.r),
-                  child: SizedBox(
-                    width: 336.w,
-                    height: 56.h,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF465AD6),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12.r),
+                SizedBox(height: context.setMinSize(24)),
+                SizeProvider(
+                  baseSize: Size(216, 50),
+                  width: context.setMinSize(216),
+                  height: context.setMinSize(50),
+                  child: Builder(
+                    builder: (context) {
+                      return SizedBox(
+                        width: context.sizeProvider.width,
+                        height: context.sizeProvider.height,
+                        child: Text(
+                          textAlign: TextAlign.center,
+                          'All news in one place, be the first to know last news',
+                          style: TextStyle(
+                            fontSize: context.setFontSize(16),
+                            fontWeight: FontWeight.w400,
+                          ),
                         ),
-                      ),
-                      onPressed: () {},
-                      child: Text(
-                        'Get Started',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16.r,
-                          fontWeight: FontWeight.w600,
+                      );
+                    },
+                  ),
+                ),
+                SizedBox(height: context.setMinSize(60)),
+                SizeProvider(
+                  baseSize: Size(336, 56),
+                  width: context.setMinSize(336),
+                  height: context.setMinSize(56),
+                  child: Builder(
+                    builder: (context) {
+                      return SizedBox(
+                        width: context.sizeProvider.width,
+                        height: context.sizeProvider.height,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF465AD6),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          onPressed: () {},
+                          child: Text(
+                            'Get Started',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: context.setFontSize(16),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   ),
                 ),
               ],
             ),
-            16.verticalSpace,
+            SizedBox(height: context.setMinSize(16)),
           ],
         ),
       ),
