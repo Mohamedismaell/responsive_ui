@@ -3,8 +3,8 @@ import 'package:learn_responsive/widget/card_item.dart';
 // import 'package:learn_responsive/responsive_helper/size_provider.dart';
 // import 'package:learn_responsive/responsive_helper/sized_helper_extension.dart';
 
-class UsingSizeProvider extends StatelessWidget {
-  const UsingSizeProvider({super.key});
+class CardsView extends StatelessWidget {
+  const CardsView({super.key});
 
   @override
   Widget build(BuildContext context) {

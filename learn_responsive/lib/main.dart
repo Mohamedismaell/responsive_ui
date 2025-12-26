@@ -1,9 +1,11 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:learn_responsive/responsive_helper/size_provider.dart';
 import 'package:learn_responsive/responsive_helper/sized_helper_extension.dart';
 import 'package:learn_responsive/screens/cards_view.dart';
+import 'package:learn_responsive/screens/test_screen.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'screens/test_screen.dart';
 
@@ -26,17 +28,30 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
-  // This widget is the root of your application.
+  //! Font size scalling not correct for this version **minTextAdapt**  ===> Not Working
   @override
   Widget build(BuildContext context) {
-    return SizeProvider(
-      baseSize: const Size(375, 812),
-      width: context.screenWidth,
-      height: context.screenHeight,
-      child: MaterialApp(builder: DevicePreview.appBuilder, home: CardsView()),
+    return ScreenUtilInit(
+      designSize: const Size(375, 812),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      useInheritedMediaQuery: true,
+      builder: (context, child) {
+        return MaterialApp(title: 'My App', home: TestScreen());
+      },
     );
   }
+
+  // This widget is the root of your application.
+  // @override
+  // Widget build(BuildContext context) {
+  //   return SizeProvider(
+  //     baseSize: const Size(375, 812),
+  //     width: context.screenWidth,
+  //     height: context.screenHeight,
+  //     child: MaterialApp(builder: DevicePreview.appBuilder, home: CardsView()),
+  //   );
+  // }
 
   // return
   //  MaterialApp(
